@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#0a1628;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b6efd">
+    <meta name="description" content="Atlantic Petroleum – Submit and track your complaints easily">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Atlantic Fuel">
+    <title>Atlantic Petroleum – Customer Support</title>
+    <style>
+        :root{--primary:#0b6efd;--primary-dark:#0646b3;--secondary:#1f3a57;--accent:#00c2a8;--bg:#f4f7fb;--card:rgba(255,255,255,0.97);--text:#102a43;--muted:#415a6b;--input-text:#072033;}
+        body.dark{--bg:#0a0f1a;--card:rgba(20,30,50,0.92);--text:#e8eef4;--muted:#a0b0c0;--primary:#4da3ff;--primary-dark:#1f6fd9;--accent:#18c6a0;--input-text:#e8eef4;}
+        body.dark input,body.dark select,body.dark textarea{background:linear-gradient(180deg,#1a2438,#141c2e);border-color:rgba(77,163,255,0.25);color:#e8eef4;}
+        body.dark .card{background:rgba(20,30,50,0.92);border-color:rgba(77,163,255,0.15);}
+        body.dark h2{color:#cce0ff;}
+        body.dark .review-box{background:linear-gradient(180deg,rgba(30,40,60,.95),rgba(20,30,50,.9));border-color:rgba(77,163,255,0.15);}
+        body.dark .review-value{background:#141c2e;border-color:rgba(77,163,255,0.1);color:#e8eef4;}
+        body.dark .file-drop{background:linear-gradient(180deg,rgba(30,40,60,.7),rgba(20,30,50,.5));border-color:rgba(77,163,255,0.3);}
+        body.dark .btn-back{background:linear-gradient(180deg,#1a2438,#141c2e);color:#4da3ff;border-color:rgba(77,163,255,0.3);}
+        body.dark .btn-skip{border-color:rgba(77,163,255,0.3);color:#a0b0c0;}
+        body.dark .status-badge{background:linear-gradient(135deg,#1f6fd9,#18c6a0);}
+        body.dark .popup-modal{background:linear-gradient(145deg,#1a2438,#141c2e);}
+        body.dark .popup-title{color:#e8eef4;}
+        body.dark .popup-message{color:#a0b0c0;}
+        *,*::before,*::after{box-sizing:border-box;}
+        html{height:100%;}
+        body{min-height:100%;margin:0;padding:0;padding-top:80px;font-family:'Segoe UI',system-ui,-apple-system,Roboto,"Helvetica Neue",Arial;font-size:17px;background:transparent;color:var(--text);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;position:relative;}
+        body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,30,80,.6) 0%,rgba(0,30,80,.5) 50%,rgba(0,20,50,.7) 100%),url('gas-station-921597_1280.jpg') center/cover no-repeat;z-index:0;pointer-events:none;}
+        body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 80%,rgba(77,163,255,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(192,39,45,.12) 0%,transparent 50%);z-index:1;pointer-events:none;animation:glowPulse 8s ease-in-out infinite;}
+        @keyframes glowPulse{0%,100%{opacity:.8}50%{opacity:1}}
+        .glow-particles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+        .glow-particle{position:absolute;width:6px;height:6px;background:rgba(77,163,255,.6);border-radius:50%;box-shadow:0 0 10px 2px rgba(77,163,255,.4),0 0 20px 4px rgba(0,194,168,.2);animation:floatParticle 15s infinite linear;}
+        .glow-particle:nth-child(1){left:10%;top:20%;animation-delay:0s;animation-duration:18s}
+        .glow-particle:nth-child(2){left:25%;top:60%;animation-delay:2s;animation-duration:22s;background:rgba(0,194,168,.5)}
+        .glow-particle:nth-child(3){left:45%;top:30%;animation-delay:4s;animation-duration:16s}
+        .glow-particle:nth-child(4){left:65%;top:70%;animation-delay:1s;animation-duration:20s;background:rgba(192,39,45,.4)}
+        .glow-particle:nth-child(5){left:80%;top:40%;animation-delay:3s;animation-duration:19s}
+        .glow-particle:nth-child(6){left:90%;top:80%;animation-delay:5s;animation-duration:21s;background:rgba(0,194,168,.5)}
+        .glow-particle:nth-child(7){left:35%;top:85%;animation-delay:6s;animation-duration:17s}
+        .glow-particle:nth-child(8){left:55%;top:15%;animation-delay:7s;animation-duration:23s}
+        .glow-particle:nth-child(9){left:15%;top:50%;animation-delay:8s;animation-duration:14s}
+        .glow-particle:nth-child(10){left:75%;top:55%;animation-delay:9s;animation-duration:24s;background:rgba(0,194,168,.5)}
+        @keyframes floatParticle{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) translateX(30px) scale(.5);opacity:0}}
+        .brand-watermark{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:1;text-align:center;opacity:.15;pointer-events:none;}
+        .brand-watermark .watermark-text{font-size:clamp(60px,15vw,140px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:8px;white-space:nowrap;}
+        .brand-watermark .watermark-sub{font-size:clamp(14px,3vw,24px);color:#c0272d;letter-spacing:12px;margin-top:-10px;}
+        #splash-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:linear-gradient(135deg,var(--secondary),#12324a);z-index:9999;color:white;padding:20px;}
+        .splash-logo{width:88px;height:88px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(135deg,#00c2a8,#0b6efd);color:#fff;}
+        .progress-ring .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10;}
+        .progress-ring .ring{fill:none;stroke:url(#grad1);stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 160ms linear;}
+        .loader-percent{color:rgba(255,255,255,.95);font-weight:700;font-size:18px;margin-top:6px;}
+        .app-header{position:fixed;top:0;left:0;right:0;height:80px;display:flex;align-items:center;justify-content:center;z-index:10003;backdrop-filter:blur(20px);background:linear-gradient(180deg,rgba(0,30,80,.95),rgba(0,30,80,.85));border-bottom:2px solid rgba(192,39,45,.4);box-shadow:0 4px 30px rgba(0,0,0,.3);}
+        .app-header .brand{display:flex;align-items:center;gap:14px;}
+        .brand-img{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#c0272d,#1c75bc);display:inline-flex;align-items:center;justify-content:center;color:white;font-size:28px;border:2px solid rgba(255,255,255,.2);}
+        .brand-name{font-weight:800;font-size:24px;color:#fff;display:inline-block;line-height:1;animation:bounceSlow 3.6s ease-in-out infinite;}
+        .brand-tag{display:block;font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;letter-spacing:1px;}
+        @keyframes bounceSlow{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+        .theme-toggle{position:fixed;top:14px;right:14px;z-index:10005;}
+        #theme-toggle-btn{background:linear-gradient(135deg,#1a2438,#0d1520);border:2px solid rgba(77,163,255,0.3);padding:10px 14px;border-radius:20px;cursor:pointer;font-size:18px;color:#e8eef4;box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:all .3s ease;display:flex;align-items:center;gap:6px;}
+        .container{width:100%;max-width:740px;margin:0 auto;padding:30px 20px 100px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
+        .card{display:none;width:100%;max-width:700px;background:var(--card);padding:50px 45px;border-radius:32px;box-shadow:0 25px 80px rgba(0,20,40,.35),0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(20px);border:3px solid rgba(77,163,255,.25);position:relative;overflow:hidden;margin:20px auto;align-self:center;}
+        .card.active{display:block;}
+        .card::before{content:'';position:absolute;inset:-3px;border-radius:35px;padding:3px;background:linear-gradient(135deg,rgba(77,163,255,.6),rgba(0,194,168,.5),rgba(192,39,45,.4),rgba(77,163,255,.6));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:borderGlow 3s linear infinite;background-size:300% 300%;}
+        @keyframes borderGlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+        h2{color:var(--secondary);margin:6px 0 14px;font-size:24px;}
+        p{color:var(--muted);line-height:1.6;}
+        .field-error{color:#c0272d;font-size:14px;margin-top:-12px;margin-bottom:12px;padding-left:8px;display:none;}
+        .field-error.show{display:block;}
+        .input-wrapper{position:relative;}
+        .input-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:20px;pointer-events:none;}
+        .input-wrapper input,.input-wrapper select{padding-left:60px;}
+        input,select,textarea{width:100%;padding:24px 22px;margin:16px 0;border:2px solid rgba(28,117,188,.15);border-radius:24px;background:linear-gradient(180deg,#fff,#f0f5ff);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 8px 25px rgba(28,117,188,.12);font-size:22px;color:var(--input-text);transition:all .25s cubic-bezier(.4,0,.2,1);}
+        input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(28,117,188,.5);box-shadow:0 0 0 4px rgba(77,163,255,.12),0 8px 25px rgba(28,117,188,.15);}
+        button{width:100%;padding:24px 28px;border:none;border-radius:20px;font-size:24px;font-weight:700;cursor:pointer;margin-top:18px;transition:all .2s ease;text-transform:uppercase;letter-spacing:1px;}
+        .btn-next{background:linear-gradient(135deg,#1c75bc 0%,#0646b3 50%,#1c75bc 100%);color:#fff;box-shadow:0 12px 40px rgba(28,117,188,.4),0 0 20px rgba(77,163,255,.3);border:2px solid rgba(77,163,255,.5);background-size:200% 200%;animation:btnPulse 3s ease-in-out infinite;}
+        @keyframes btnPulse{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .btn-next:hover{background:linear-gradient(135deg,#2885d0,#1a5bb3,#2885d0);box-shadow:0 15px 45px rgba(28,117,188,.5);}
+        .btn-next:disabled{opacity:.6;cursor:not-allowed;animation:none;}
+        .btn-back{background:linear-gradient(180deg,#fff,#f0f5ff);color:#1c75bc;box-shadow:0 8px 25px rgba(28,117,188,.15);border:2px solid rgba(28,117,188,.2);}
+        .btn-skip{background:transparent;color:#6b7c8a;border:2px dashed rgba(28,117,188,.3);font-size:18px;}
+        .file-drop{border:3px dashed rgba(28,117,188,.35);padding:45px 30px;text-align:center;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(240,245,255,.5));margin:20px 0;}
+        .review-box{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,245,255,.9));padding:20px;border-radius:16px;border:2px solid rgba(28,117,188,.15);box-shadow:0 8px 30px rgba(28,117,188,.1);}
+        .has-reply{color:var(--text)!important;font-style:normal!important;}
+        .review-field{margin-bottom:16px;}
+        .review-field b{display:block;color:#1c75bc;margin-bottom:6px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;}
+        .review-value{background:#fff;padding:14px;border-radius:12px;border:1px solid rgba(28,117,188,.08);font-size:16px;}
+        .review-images{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+        .review-images img,.review-images div{width:90px;height:70px;object-fit:cover;border-radius:10px;border:2px solid rgba(28,117,188,.15);}
+        .status-badge{padding:14px 20px;border-radius:12px;display:inline-block;background:linear-gradient(135deg,#1c75bc,#c0272d);color:#fff;font-weight:700;font-size:16px;margin-top:10px;}
+        #notification{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,var(--primary),var(--accent));color:white;padding:16px 20px;border-radius:14px;box-shadow:0 12px 40px rgba(4,20,40,.28);z-index:10000;transition:transform 280ms cubic-bezier(.2,.9,.2,1),opacity 200ms ease;display:flex;align-items:center;gap:12px;min-width:280px;max-width:90vw;transform:translateX(420px) scale(.9);opacity:0;}
+        #notification.show{transform:translateX(0) scale(1);opacity:1;}
+        #notification .notif-icon{font-size:24px;flex-shrink:0;}
+        #notification .notif-content{flex:1;}
+        #notification .notif-title{font-weight:700;font-size:15px;margin-bottom:4px;}
+        #notification .notif-message{font-size:14px;opacity:.95;line-height:1.4;}
+        #notification .notif-close{background:transparent;border:none;color:rgba(255,255,255,.9);font-size:18px;cursor:pointer;padding:4px 8px;border-radius:8px;flex-shrink:0;}
+        .popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:20000;display:none;align-items:center;justify-content:center;padding:20px;}
+        .popup-overlay.show{display:flex;}
+        .popup-modal{background:linear-gradient(145deg,#fff,#f0f5ff);border-radius:28px;padding:44px 38px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.4),0 0 0 3px rgba(77,163,255,.3);transform:scale(.8) translateY(20px);transition:transform .45s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+        .popup-overlay.show .popup-modal{transform:scale(1) translateY(0);}
+        .popup-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#4da3ff,#00c2a8,#c0272d,#4da3ff);background-size:300% 100%;animation:shimmer 2.5s linear infinite;}
+        @keyframes shimmer{0%{background-position:-300% 0}100%{background-position:300% 0}}
+        .popup-icon{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto 22px;box-shadow:0 10px 30px rgba(0,0,0,.15);}
+        .popup-success .popup-icon{background:linear-gradient(135deg,#28a745,#20c997);box-shadow:0 10px 30px rgba(40,167,69,.35);}
+        .popup-error   .popup-icon{background:linear-gradient(135deg,#dc3545,#c82333);box-shadow:0 10px 30px rgba(220,53,69,.35);}
+        .popup-info    .popup-icon{background:linear-gradient(135deg,#1c75bc,#0b6efd);box-shadow:0 10px 30px rgba(28,117,188,.35);}
+        .popup-resolved .popup-icon{background:linear-gradient(135deg,#00c2a8,#28a745);box-shadow:0 10px 30px rgba(0,194,168,.4);}
+        .popup-message-icon .popup-icon{background:linear-gradient(135deg,#0b6efd,#c0272d);box-shadow:0 10px 30px rgba(11,110,253,.35);}
+        .popup-brand{font-size:12px;color:#8a9aad;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+        .popup-title{font-size:28px;font-weight:800;color:#102a43;margin-bottom:12px;line-height:1.2;}
+        .popup-message{font-size:16px;color:#415a6b;line-height:1.7;margin-bottom:28px;}
+        .popup-btn{padding:16px 40px;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;border:none;transition:all .25s ease;}
+        .popup-success  .popup-btn,.popup-resolved .popup-btn{background:linear-gradient(135deg,#28a745,#20c997);color:white;box-shadow:0 8px 25px rgba(40,167,69,.35);}
+        .popup-error    .popup-btn{background:linear-gradient(135deg,#dc3545,#c82333);color:white;}
+        .popup-info     .popup-btn,.popup-message-icon .popup-btn{background:linear-gradient(135deg,#1c75bc,#0b6efd);color:white;box-shadow:0 8px 25px rgba(28,117,188,.35);}
+        body.dark .popup-modal{background:linear-gradient(145deg,#1a2438,#141c2e);}
+        body.dark .popup-title{color:#e8eef4;}
+        body.dark .popup-message{color:#a0b0c0;}
+        body.dark .popup-brand{color:#4a6a8a;}
+        #install-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10009;}
+        #install-modal.show{display:flex;}
+        .install-card{background:var(--card);border-radius:16px;padding:22px;max-width:420px;width:92%;text-align:center;}
+        .install-card .icon{font-size:44px;margin-bottom:8px;}
+        .install-actions{display:flex;gap:10px;margin-top:6px;}
+        .install-actions button{flex:1;padding:12px 14px;border-radius:12px;border:none;font-weight:700;}
+        .install-actions .confirm{background:linear-gradient(90deg,var(--primary),var(--primary-dark));color:#fff;}
+        .install-actions .cancel{background:transparent;border:1px solid rgba(16,42,67,.06);color:var(--text);}
+        #chat-messages::-webkit-scrollbar{width:6px;}
+        #chat-messages::-webkit-scrollbar-track{background:#f1f1f1;border-radius:3px;}
+        #chat-messages::-webkit-scrollbar-thumb{background:#1c75bc;border-radius:3px;}
+        #chat-input{resize:none;min-height:50px!important;}
+        .chat-typing{display:none;color:#999;font-size:13px;font-style:italic;margin:4px 0 0 8px;}
+        .chat-typing.show{display:block;}
+        @media(max-width:640px){body{padding-top:70px;}.app-header{height:70px;}.brand-img{width:40px;height:40px;font-size:20px;}.brand-name{font-size:18px;}.container{padding:12px 12px 80px;}.card{padding:28px 18px;border-radius:22px;margin:10px 0;}h2{font-size:20px;}input,select,textarea,button{font-size:18px;padding:16px;border-radius:16px;}}
+        @media(min-width:641px) and (max-width:1024px){.card{padding:40px 35px;border-radius:28px;}input,select,textarea,button{font-size:20px;padding:20px;}h2{font-size:28px;}}
+        @media(min-width:1025px){.card{padding:55px 50px;border-radius:36px;}input,select,textarea,button{font-size:20px;padding:22px;}h2{font-size:30px;}}
+    </style>
+</head>
+<body>
+<div class="glow-particles">
+    <div class="glow-particle"></div><div class="glow-particle"></div>
+    <div class="glow-particle"></div><div class="glow-particle"></div>
+    <div class="glow-particle"></div><div class="glow-particle"></div>
+    <div class="glow-particle"></div><div class="glow-particle"></div>
+    <div class="glow-particle"></div><div class="glow-particle"></div>
+</div>
+<header class="app-header" role="banner">
+    <div class="brand">
+        <div class="brand-img" aria-hidden="true">&#9981;</div>
+        <div>
+            <span class="brand-name">Atlantic Petroleum</span>
+            <span class="brand-tag">Customer Support</span>
+        </div>
+    </div>
+</header>
+<div id="splash-screen">
+    <div class="splash-logo" aria-hidden="true">&#9981;</div>
+    <h3 style="margin:0;font-size:22px">Atlantic Petroleum Limited</h3>
+    <svg class="progress-ring" viewBox="0 0 120 120" width="120" height="120">
+        <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00c2a8"/><stop offset="100%" stop-color="#0b6efd"/>
+        </linearGradient></defs>
+        <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+        <circle class="ring" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+    </svg>
+    <div class="loader-percent" id="splash-percent">0%</div>
+</div>
+<!-- Popup -->
+<div id="popup-overlay" class="popup-overlay">
+    <div id="popup-modal" class="popup-modal popup-success">
+        <div id="popup-icon" class="popup-icon">&#10003;</div>
+        <p id="popup-brand" class="popup-brand">Atlantic Petroleum Limited</p>
+        <h3 id="popup-title" class="popup-title">Success!</h3>
+        <p id="popup-message" class="popup-message">Your complaint has been submitted.</p>
+        <button id="popup-btn" class="popup-btn" onclick="closePopup()">OK</button>
+    </div>
+</div>
+<!-- Toast -->
+<div id="notification" role="status" aria-live="polite">
+    <div class="notif-icon">&#128276;</div>
+    <div class="notif-content">
+        <div class="notif-title">Notification</div>
+        <div class="notif-message">New message from admin!</div>
+    </div>
+    <button class="notif-close" aria-label="Dismiss">&#10005;</button>
+</div>
+<div class="theme-toggle" title="Toggle dark / light">
+    <button id="theme-toggle-btn">&#127769;</button>
+</div>
+<div id="install-modal">
+    <div class="install-card" role="dialog" aria-modal="true">
+        <div class="icon">&#128241;</div>
+        <h3>Install Atlantic Petroleum</h3>
+        <p style="color:var(--muted)">Install this app for quicker access.</p>
+        <div class="install-actions">
+            <button id="install-confirm" class="confirm">Install</button>
+            <button id="install-cancel" class="cancel">Later</button>
+        </div>
+    </div>
+</div>
+<div class="brand-watermark" aria-hidden="true">
+    <div class="watermark-text">Atlantic</div>
+    <div class="watermark-sub">PREMIUM FUEL</div>
+</div>
+<div class="container">
+    <!-- Step 1: Welcome -->
+    <div class="card active" id="step-1">
+        <div style="text-align:center">
+            <div style="font-size:72px;margin-bottom:10px">&#9981;</div>
+            <h2>Welcome</h2>
+            <p>Submit and track your complaint easily. Our team will respond promptly.</p>
+            <button class="btn-next" onclick="nextStep(2)">Submit a Complaint</button>
+        </div>
+    </div>
+    <!-- Step 2: Personal Info -->
+    <div class="card" id="step-2">
+        <h2>Your Information</h2>
+        <div class="input-wrapper"><span class="input-icon">&#128100;</span>
+            <input type="text" id="full_name" placeholder="Full Name *" required>
+        </div>
+        <div class="field-error" id="full_name_error">Please enter your full name</div>
+        <div class="input-wrapper"><span class="input-icon">&#128241;</span>
+            <input type="tel" id="phone" placeholder="Phone Number *" required>
+        </div>
+        <div class="field-error" id="phone_error">Please enter your phone number</div>
+        <div class="input-wrapper"><span class="input-icon">&#9993;</span>
+            <input type="email" id="email" placeholder="Email Address (Optional)">
+        </div>
+        <button class="btn-next" onclick="nextStep(3)">Next</button>
+        <button class="btn-back" onclick="nextStep(1)">Back</button>
+    </div>
+    <!-- Step 3: Issue Details -->
+    <div class="card" id="step-3">
+        <h2>Issue Details</h2>
+        <div class="input-wrapper"><span class="input-icon">&#128203;</span>
+            <select id="category" required>
+                <option value="" disabled selected>Issue Type *</option>
+                <option value="Fuel Delivery Delay">Fuel delivery delay or missed delivery</option>
+                <option value="Wrong Fuel Dispensed">Wrong fuel type dispensed</option>
+                <option value="Pump Malfunction">Pump malfunction / inaccurate dispensing</option>
+                <option value="Fuel Contamination">Fuel contamination or poor fuel quality</option>
+                <option value="Nozzle Leak">Nozzle leakage / spill</option>
+                <option value="Payment Failure">Payment terminal failure / card declined</option>
+                <option value="Price Discrepancy">Price discrepancy / incorrect pricing</option>
+                <option value="Long Queue">Long waiting times / queue management</option>
+                <option value="Safety Incident">Safety issue / hazardous conditions</option>
+                <option value="Staff Behavior">Staff behavior / poor service</option>
+                <option value="Facilities Cleanliness">Station cleanliness / restroom issues</option>
+                <option value="Other">Other (specify in description)</option>
+            </select>
+        </div>
+        <div class="field-error" id="category_error">Please select an issue type</div>
+        <div class="input-wrapper"><span class="input-icon">&#128221;</span>
+            <textarea id="description" rows="4" placeholder="Describe your issue in detail..."></textarea>
+        </div>
+        <div class="input-wrapper"><span class="input-icon">&#128197;</span>
+            <input type="date" id="incident_date" required>
+        </div>
+        <div class="field-error" id="incident_date_error">Please select a valid date</div>
+        <button class="btn-next" onclick="nextStep(4)">Next</button>
+        <button class="btn-back" onclick="nextStep(2)">Back</button>
+    </div>
+    <!-- Step 4: Location -->
+    <div class="card" id="step-4">
+        <h2>Location Details</h2>
+        <p style="font-size:15px;margin-bottom:5px">Help us identify the exact location of the incident.</p>
+        <div class="input-wrapper"><span class="input-icon">&#128205;</span>
+            <input type="text" id="location" placeholder="Location / Area (e.g. Freetown, Hill Station)">
+        </div>
+        <div class="input-wrapper"><span class="input-icon">&#127968;</span>
+            <input type="text" id="fuel_station" placeholder="Atlantic Petroleum Station (e.g. Hill Station Branch)">
+        </div>
+        <div class="input-wrapper"><span class="input-icon">&#9875;</span>
+            <select id="priority">
+                <option value="Medium" selected>Priority: Medium</option>
+                <option value="Low">Priority: Low</option>
+                <option value="High">Priority: High</option>
+                <option value="Critical">Priority: Critical</option>
+            </select>
+        </div>
+        <button class="btn-next" onclick="nextStep(5)">Next</button>
+        <button class="btn-back" onclick="nextStep(3)">Back</button>
+    </div>
+    <!-- Step 5: Attachments -->
+    <div class="card" id="step-5">
+        <h2>Attach Files <span style="font-size:16px;font-weight:400;color:#6b7c8a">(optional)</span></h2>
+        <p style="font-size:16px;margin-bottom:20px">Share photos or videos of the issue</p>
+        <input type="file" id="attachments" accept="image/*,video/*" multiple style="display:none">
+        <div class="file-drop" id="file-drop-area">
+            <div style="font-size:48px;margin-bottom:15px">&#128247;</div>
+            <div id="file-list" style="margin-bottom:15px;color:#254a5d;font-size:16px;font-weight:500">No files selected</div>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="btn-next" style="flex:1;min-width:180px" onclick="document.getElementById('attachments').click()">Browse Files</button>
+                <button type="button" class="btn-skip" style="flex:1;min-width:150px" onclick="document.getElementById('file-list').textContent='Skipped';document.getElementById('attachments').value=''">Skip</button>
+            </div>
+            <div style="margin-top:15px;font-size:13px;color:#8a9aad">Accepts: JPG, PNG, GIF, MP4, MOV</div>
+        </div>
+        <button class="btn-next" onclick="nextStep(6)">Next</button>
+        <button class="btn-back" onclick="nextStep(4)">Back</button>
+    </div>
+    <!-- Step 6: Review & Submit -->
+    <div class="card" id="step-6">
+        <h2>Review &amp; Submit</h2>
+        <div id="review-data" class="review-box"></div>
+        <button id="submit-btn" class="btn-next" type="button" onclick="submitData()">Submit &amp; Track</button>
+        <button class="btn-back" onclick="nextStep(5)">Back</button>
+    </div>
+    <!-- Step 7: Tracking -->
+    <div class="card" id="step-7">
+        <h2 id="track-id">Complaint ID: #---</h2>
+        <div id="track-status" class="status-badge">Pending</div>
+        <div style="margin-top:24px">
+            <strong>Admin Response:</strong>
+            <p id="admin-reply" style="color:#666;font-style:italic;margin-top:8px">Waiting for admin...</p>
+        </div>
+        <button class="btn-next" onclick="openChat()" style="margin-top:20px;background:linear-gradient(135deg,#00c2a8,#0b6efd)">
+            &#128172; Chat with Admin
+        </button>
+        <button class="btn-back" onclick="goHomeFromTracking()" style="background:linear-gradient(180deg,#f8f0f0,#ffe0e0);color:#c0272d;border-color:rgba(192,39,45,.3);margin-top:10px">
+            &#127968; Submit New Complaint
+        </button>
+    </div>
+    <!-- Step 8: Chat -->
+    <div class="card" id="step-8">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <h2 style="margin:0">&#128172; Live Chat</h2>
+            <div style="display:flex;align-items:center;gap:8px">
+                <div id="chat-live-dot" style="width:10px;height:10px;border-radius:50%;background:#28a745;animation:pulse 2s infinite" title="Live"></div>
+                <button onclick="closeChat()" style="width:auto;padding:10px 14px;margin:0;font-size:14px;background:#f0f0f0;color:#333;border-radius:10px;text-transform:none;letter-spacing:0">&#8592; Tracking</button>
+                <button onclick="goHome()" style="width:auto;padding:10px 14px;margin:0;font-size:14px;background:linear-gradient(135deg,#c0272d,#1c75bc);color:white;border-radius:10px;text-transform:none;letter-spacing:0;font-weight:700;">&#127968; Home</button>
+            </div>
+        </div>
+        <p id="chat-complaint-id" style="font-size:13px;color:#666;margin-bottom:12px">Complaint: #---</p>
+        <div id="chat-messages" style="height:320px;overflow-y:auto;background:linear-gradient(180deg,#f8f9fa,#fff);border-radius:16px;padding:15px;margin-bottom:12px;border:2px solid rgba(28,117,188,.15)">
+            <div style="text-align:center;color:#999;padding:20px"><p>Start chatting with the admin</p></div>
+        </div>
+        <div class="chat-typing" id="chat-typing-indicator">Admin is typing...</div>
+        <div style="display:flex;gap:10px;align-items:flex-end;margin-top:8px">
+            <div class="input-wrapper" style="flex:1;margin:0">
+                <textarea id="chat-input" rows="2" placeholder="Type your message... (Enter to send)" style="min-height:50px;font-size:16px;padding:12px 15px"></textarea>
+            </div>
+            <button onclick="sendChatMessage()" style="width:auto;padding:12px 20px;margin:0;font-size:22px;background:linear-gradient(135deg,#00c2a8,#0b6efd);text-transform:none;letter-spacing:0;border-radius:16px">&#10148;</button>
+        </div>
+        <div id="chat-status" style="text-align:center;font-size:12px;color:#999;margin-top:8px">Connecting...</div>
+    </div>
+</div>
+<script>
+(function(){
+'use strict';
+
+// ═══════════════════════════════════════════════════════════════════════
+//  ✅ SERVER CONFIGURATION
+//  Replace the URL below with your ngrok URL every time you restart ngrok.
+//  Example: 'https://abc123.ngrok-free.app'
+//  If you have a fixed ngrok domain, you only need to set this once.
+// ═══════════════════════════════════════════════════════════════════════
+var BACKEND_URL = 'https://smeary-georgie-semiexperimental.ngrok-free.dev';
+// ═══════════════════════════════════════════════════════════════════════
+
+// Smart API URL resolver:
+// - On file:// or localhost → still uses BACKEND_URL (your Flask via ngrok)
+// - On Netlify or any live domain → uses BACKEND_URL (your Flask via ngrok)
+// All environments point to your Flask server through ngrok.
+var API_URL = (function(){
+    // Strip trailing slash if any
+    return BACKEND_URL.replace(/\/$/, '');
+})();
+
+function getPOVKey(){ return ''; }
+
+// ── Sound engine ────────────────────────────────────────────────────────
+function playTone(freq,dur,type,vol){
+    try{
+        var ac=new(window.AudioContext||window.webkitAudioContext)();
+        var o=ac.createOscillator(),g=ac.createGain();
+        o.type=type||'sine'; o.frequency.value=freq||440;
+        g.gain.setValueAtTime(vol||0.3,ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+(dur||0.4));
+        o.connect(g); g.connect(ac.destination);
+        o.start(ac.currentTime); o.stop(ac.currentTime+(dur||0.4));
+    }catch(e){}
+}
+function playSuccessSound(){
+    playTone(523.25,0.15); setTimeout(function(){playTone(659.25,0.15);},120); setTimeout(function(){playTone(783.99,0.25);},240);
+}
+function playMessageSound(){
+    playTone(880,0.12,'sine',0.25); setTimeout(function(){playTone(1100,0.18,'sine',0.2);},130);
+}
+function playResolvedSound(){
+    [523,659,784,1047].forEach(function(f,i){setTimeout(function(){playTone(f,0.18,'sine',0.28);},i*120);});
+}
+function playErrorSound(){playTone(200,0.3,'sawtooth',0.25);}
+function playNotifSound(){playTone(800,0.15,'sine',0.2);}
+
+// ── Splash ───────────────────────────────────────────────────────────────
+(function(){
+    var D=3000,ring=document.querySelector('.progress-ring .ring'),pct=document.getElementById('splash-percent'),sp=document.getElementById('splash-screen');
+    if(!ring||!pct||!sp){setTimeout(function(){if(sp)sp.style.display='none';},D);return;}
+    var C=2*Math.PI*50; ring.style.strokeDasharray=C; ring.style.strokeDashoffset=C;
+    var start=null;
+    function anim(ts){
+        if(!start)start=ts;
+        var t=Math.min(1,(ts-start)/D);
+        ring.style.strokeDashoffset=C*(1-t); pct.innerText=Math.round(t*100)+'%';
+        if(t<1){requestAnimationFrame(anim);}else{setTimeout(function(){sp.style.display='none';},200);}
+    }
+    requestAnimationFrame(anim);
+})();
+
+// ── Navigation ───────────────────────────────────────────────────────────
+window.nextStep=function(step){
+    if(!validateStep())return;
+    document.querySelectorAll('.card').forEach(function(c){c.classList.remove('active');});
+    var el=document.getElementById('step-'+step);
+    if(el)el.classList.add('active');
+    window.scrollTo(0,0);
+    if(step===6)buildReview();
+    if(step===3)setTimeout(function(){var d=document.getElementById('incident_date');if(d)d.setAttribute('max',new Date().toISOString().split('T')[0]);},100);
+};
+function validateStep(){
+    var cur=document.querySelector('.card.active'); if(!cur)return true;
+    var step=cur.id.replace('step-',''); var ok=true;
+    document.querySelectorAll('.field-error').forEach(function(e){e.classList.remove('show');});
+    if(step==='2'){
+        var fn=document.getElementById('full_name'),ph=document.getElementById('phone');
+        if(!fn.value.trim()){document.getElementById('full_name_error').classList.add('show');fn.style.borderColor='rgba(192,39,45,.5)';ok=false;}
+        if(!ph.value.trim()){document.getElementById('phone_error').classList.add('show');ph.style.borderColor='rgba(192,39,45,.5)';ok=false;}
+    }else if(step==='3'){
+        var cat=document.getElementById('category'),dt=document.getElementById('incident_date');
+        if(!cat.value){document.getElementById('category_error').classList.add('show');cat.style.borderColor='rgba(192,39,45,.5)';ok=false;}
+        if(!dt.value){document.getElementById('incident_date_error').classList.add('show');dt.style.borderColor='rgba(192,39,45,.5)';ok=false;}
+        else{var sel=new Date(dt.value),tod=new Date();tod.setHours(23,59,59,999);if(sel>tod){var err=document.getElementById('incident_date_error');err.textContent='Date cannot be in the future';err.classList.add('show');dt.style.borderColor='rgba(192,39,45,.5)';ok=false;}}
+    }
+    return ok;
+}
+document.addEventListener('input',function(e){
+    if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'){
+        e.target.style.borderColor='';
+        var err=document.getElementById(e.target.id+'_error');
+        if(err)err.classList.remove('show');
+    }
+});
+
+// ── Review builder ────────────────────────────────────────────────────────
+function buildReview(){
+    var box=document.getElementById('review-data'); if(!box)return;
+    var fields={'Full Name':'full_name','Phone':'phone','Email':'email','Category':'category','Description':'description','Date':'incident_date','Location':'location','Atlantic Petroleum Station':'fuel_station','Priority':'priority'};
+    box.innerHTML='';
+    Object.keys(fields).forEach(function(k){
+        var el=document.getElementById(fields[k]);
+        var v=(el&&el.value)?el.value:'—';
+        if(k==='Email'&&!v)return;
+        if((k==='Location'||k==='Atlantic Petroleum Station')&&v==='—')return;
+        var w=document.createElement('div'); w.className='review-field';
+        var b=document.createElement('b'); b.textContent=k; w.appendChild(b);
+        var vv=document.createElement('div'); vv.className='review-value'; vv.textContent=v; w.appendChild(vv);
+        box.appendChild(w);
+    });
+    var fi=document.getElementById('attachments')&&document.getElementById('attachments').files;
+    var aw=document.createElement('div'); aw.className='review-field';
+    var al=document.createElement('b'); al.textContent='Attachments'; aw.appendChild(al);
+    var ab=document.createElement('div'); ab.className='review-value';
+    if(fi&&fi.length){
+        var mw=document.createElement('div'); mw.className='review-images';
+        Array.from(fi).slice(0,6).forEach(function(f){
+            if(f.type.startsWith('image/')){var img=document.createElement('img');img.alt=f.name;var r=new FileReader();r.onload=function(e){img.src=e.target.result;};r.readAsDataURL(f);mw.appendChild(img);}
+            else{var d=document.createElement('div');d.style.cssText='width:86px;height:66px;background:linear-gradient(135deg,#1c75bc,#c0272d);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;';d.textContent='🎬';mw.appendChild(d);}
+        });
+        ab.appendChild(mw);
+    }else{ab.innerHTML='<span style="color:#8a9aad">No attachments</span>';}
+    aw.appendChild(ab); box.appendChild(aw);
+}
+
+// ── Beautiful popups ──────────────────────────────────────────────────────
+function showPopup(type,icon,title,msg,btnText,onBtn){
+    document.getElementById('popup-modal').className='popup-modal '+type;
+    document.getElementById('popup-icon').textContent=icon;
+    document.getElementById('popup-title').textContent=title;
+    document.getElementById('popup-message').textContent=msg;
+    var btn=document.getElementById('popup-btn');
+    btn.textContent=btnText||'OK';
+    btn.onclick=onBtn||closePopup;
+    document.getElementById('popup-overlay').classList.add('show');
+}
+window.showSuccessPopup=function(msg,title){showPopup('popup-success','✓',title||'Success!',msg,'Great!');playSuccessSound();};
+window.showErrorPopup=function(msg,title){showPopup('popup-error','✗',title||'Oops!',msg,'Try Again');playErrorSound();};
+window.showMessagePopup=function(msg,from){
+    playMessageSound();
+    showPopup('popup-message-icon','💬','New Message',msg,'Read Message',function(){closePopup();openChat();});
+};
+window.showResolvedPopup=function(msg){
+    playResolvedSound();
+    showPopup('popup-resolved','✅','Complaint Resolved','Your complaint has been resolved.\n\n'+msg,'Thank You! ✓');
+};
+window.closePopup=function(){document.getElementById('popup-overlay').classList.remove('show');};
+document.getElementById('popup-overlay').addEventListener('click',function(e){if(e.target===this)closePopup();});
+
+// ── Toast notification ─────────────────────────────────────────────────────
+var _notifTimer=null,_pendingChatId=null;
+window.showNotification=function(msg,title,icon,cid){
+    title=title||'Atlantic Petroleum';icon=icon||'🔔';cid=cid||null;
+    var n=document.getElementById('notification');
+    n.querySelector('.notif-title').textContent=title;
+    n.querySelector('.notif-message').textContent=msg;
+    n.querySelector('.notif-icon').textContent=icon;
+    _pendingChatId=cid; n.classList.add('show'); playNotifSound();
+    if(_notifTimer)clearTimeout(_notifTimer);
+    _notifTimer=setTimeout(function(){n.classList.remove('show');},9000);
+};
+document.querySelector('#notification .notif-close').addEventListener('click',function(){document.getElementById('notification').classList.remove('show');});
+document.getElementById('notification').addEventListener('click',function(){if(_pendingChatId){currentComplaintId=_pendingChatId;openChat();}this.classList.remove('show');});
+
+// ── Theme ──────────────────────────────────────────────────────────────────
+(function(){
+    var btn=document.getElementById('theme-toggle-btn');
+    function apply(m){if(m==='dark'){document.body.classList.add('dark');}else{document.body.classList.remove('dark');}btn.textContent=document.body.classList.contains('dark')?'☀️':'🌙';}
+    var s='';try{s=localStorage.getItem('theme');}catch(e){}
+    apply(s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+    btn.addEventListener('click',function(){var n=document.body.classList.contains('dark')?'light':'dark';try{localStorage.setItem('theme',n);}catch(e){}apply(n);});
+})();
+
+// ── File picker ────────────────────────────────────────────────────────────
+(function(){
+    var fi=document.getElementById('attachments'),list=document.getElementById('file-list');
+    if(!fi||!list)return;
+    fi.addEventListener('change',function(){
+        var files=Array.from(this.files||[]);
+        if(files.length){list.innerHTML=files.slice(0,3).map(function(f){return(f.type.startsWith('video/')?'🎬 ':'🖼️ ')+f.name.slice(0,28);}).join('<br>')+(files.length>3?'<br>+'+(files.length-3)+' more':'');list.style.color='#1c75bc';}
+        else{list.textContent='No files selected';list.style.color='#254a5d';}
+    });
+    var drop=document.getElementById('file-drop-area');
+    if(drop){
+        drop.addEventListener('dragover',function(e){e.preventDefault();drop.style.borderColor='rgba(28,117,188,.8)';});
+        drop.addEventListener('dragleave',function(){drop.style.borderColor='';});
+        drop.addEventListener('drop',function(e){e.preventDefault();drop.style.borderColor='';if(e.dataTransfer.files.length){fi.files=e.dataTransfer.files;fi.dispatchEvent(new Event('change',{bubbles:true}));}});
+    }
+})();
+
+// ── PWA ────────────────────────────────────────────────────────────────────
+var _dp;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();_dp=e;try{if(!localStorage.getItem('ips'))document.getElementById('install-modal').classList.add('show');}catch(e){}});
+document.getElementById('install-confirm').addEventListener('click',async function(){if(!_dp)return;_dp.prompt();await _dp.userChoice;_dp=null;document.getElementById('install-modal').classList.remove('show');try{localStorage.setItem('ips','1');}catch(e){}});
+document.getElementById('install-cancel').addEventListener('click',function(){document.getElementById('install-modal').classList.remove('show');try{localStorage.setItem('ips','1');}catch(e){}});
+
+// ── SUBMIT ─────────────────────────────────────────────────────────────────
+window.submitData=async function(){
+    var btn=document.getElementById('submit-btn');
+    var name=document.getElementById('full_name').value.trim();
+    var phone=document.getElementById('phone').value.trim();
+    var email=document.getElementById('email').value.trim();
+    var category=document.getElementById('category').value;
+    var description=document.getElementById('description').value.trim();
+    var date=document.getElementById('incident_date').value;
+    var location=document.getElementById('location').value.trim();
+    var fuel_station=document.getElementById('fuel_station').value.trim();
+    var priority=document.getElementById('priority').value;
+    if(!name){showErrorPopup('Please enter your full name.');return;}
+    if(!phone){showErrorPopup('Please enter your phone number.');return;}
+    if(!category){showErrorPopup('Please select an issue type.');return;}
+    btn.disabled=true; btn.innerText='Submitting...';
+    var fd=new FormData();
+    fd.append('name',name); fd.append('phone',phone);
+    fd.append('email',email||'no-email@atlantic.com');
+    fd.append('category',category); fd.append('description',description);
+    fd.append('date',date); fd.append('location',location);
+    fd.append('fuel_station',fuel_station); fd.append('priority',priority);
+    var pk=getPOVKey(); if(pk)fd.append('pushover_user_key',pk);
+    var fi=document.getElementById('attachments');
+    if(fi&&fi.files&&fi.files.length){for(var i=0;i<fi.files.length;i++)fd.append('attachments',fi.files[i]);}
+    try{
+        var res=await fetch(API_URL+'/submit_complaint',{method:'POST',body:fd});
+        if(!res.ok){var t=await res.text();throw new Error('Server error '+res.status+(t?': '+t.slice(0,120):''));}
+        var result=await res.json();
+        document.getElementById('track-id').innerText='Complaint ID: #'+(result.id||'---');
+        showSuccessPopup('Complaint submitted!\nReference: #'+result.complaint_number,'Submitted!');
+        nextStep(7); startPolling(result.id); startGlobalPolling(result.id);
+    }catch(err){
+        var m=err.message||'Unknown error';
+        if(m.indexOf('fetch')!==-1||m.indexOf('Failed')!==-1||m.indexOf('NetworkError')!==-1){
+            m='Cannot reach the server.\n\nMake sure:\n1. ngrok is running on your PC\n2. BACKEND_URL in index.html is updated\n\nCurrent URL: '+API_URL;
+        }
+        showErrorPopup(m);
+        btn.disabled=false; btn.innerText='Submit & Track';
+    }
+};
+
+// ── Status polling ──────────────────────────────────────────────────────────
+var _lastReply='', _wasResolved=false;
+function startPolling(id){
+    setInterval(async function(){
+        try{
+            var r=await fetch(API_URL+'/get_status/'+id); if(!r.ok)return;
+            var d=await r.json();
+            var badge=document.getElementById('track-status'),rep=document.getElementById('admin-reply');
+            if(badge)badge.innerText=d.status||'Pending';
+            if(d.resolved&&!_wasResolved){
+                _wasResolved=true;
+                var resolvedMsg=d.resolved_msg||'Your complaint has been resolved. Thank you for contacting Atlantic Petroleum Limited.';
+                showResolvedPopup(resolvedMsg);
+                if(rep){rep.innerText=resolvedMsg;rep.classList.add('has-reply');}
+            }
+            if(d.admin_reply&&rep&&d.admin_reply!==_lastReply&&!d.resolved){
+                _lastReply=d.admin_reply;
+                rep.innerText=d.admin_reply; rep.classList.add('has-reply');
+                showNotification(d.admin_reply.slice(0,80),'Reply from Atlantic Petroleum','💬',id);
+            }
+        }catch(e){}
+    },2000);
+}
+
+// ── Pushover proxy ──────────────────────────────────────────────────────────
+async function sendPOVToSelf(msg,title){
+    var k=getPOVKey(); if(!k)return;
+    try{await fetch(API_URL+'/send_pushover_notification',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_key:k,message:msg,title:title||'Atlantic Petroleum Limited'})});}catch(e){}
+}
+
+// ── Global polling (new admin messages → beautiful popup + sound) ────────────
+var _gpid=null,_lastMsgId=0,_lastMsgCount=0;
+function startGlobalPolling(id){
+    _gpid=setInterval(async function(){
+        try{
+            var r=await fetch(API_URL+'/get_chat_messages/'+id); if(!r.ok)return;
+            var data=await r.json();
+            var msgs=data.messages||[];
+            if(msgs.length>_lastMsgCount){
+                var newMsgs=msgs.slice(_lastMsgCount);
+                newMsgs.forEach(function(m){
+                    var sender=(m.sender||'').toLowerCase();
+                    if(m.type==='resolved'){
+                        if(!_wasResolved){
+                            _wasResolved=true;
+                            showResolvedPopup(m.message);
+                            sendPOVToSelf(m.message,'Atlantic Petroleum Limited – Resolved');
+                        }
+                    }else if(sender==='admin'||sender.indexOf('atlantic')!==-1){
+                        showMessagePopup(m.message,'Atlantic Petroleum Limited');
+                        sendPOVToSelf('You have a new reply: '+m.message.slice(0,200),'Atlantic Petroleum Limited');
+                        if(m.id&&m.id>_lastMsgId)_lastMsgId=m.id;
+                    }
+                });
+                _lastMsgCount=msgs.length;
+            }
+        }catch(e){}
+    },2000);
+}
+
+// ── Chat ────────────────────────────────────────────────────────────────────
+var currentComplaintId=null,_chatPoll=null,_chatMsgCount=0;
+
+window.openChat=function(){
+    var tid=document.getElementById('track-id').innerText.replace('Complaint ID: #','').replace('ID: #','').trim();
+    if(!tid||tid==='---'){showNotification('Submit a complaint first.','Chat','⚠️');return;}
+    currentComplaintId=tid;
+    document.getElementById('chat-complaint-id').innerText='Complaint: #'+tid;
+    document.getElementById('chat-messages').innerHTML='<div style="text-align:center;color:#999;padding:20px"><p>Loading...</p></div>';
+    document.querySelectorAll('.card').forEach(function(c){c.classList.remove('active');});
+    document.getElementById('step-8').classList.add('active');
+    _chatMsgCount=0; loadChat();
+    if(_chatPoll)clearInterval(_chatPoll);
+    _chatPoll=setInterval(loadChat,1500);
+};
+window.closeChat=function(){
+    clearInterval(_chatPoll);_chatPoll=null;
+    document.querySelectorAll('.card').forEach(function(c){c.classList.remove('active');});
+    document.getElementById('step-7').classList.add('active');
+};
+window.goHomeFromTracking=function(){
+    if(_gpid){clearInterval(_gpid);_gpid=null;}
+    _lastMsgCount=0; _wasResolved=false; _lastReply='';
+    currentComplaintId=null;
+    document.querySelectorAll('.card').forEach(function(c){c.classList.remove('active');});
+    document.getElementById('step-1').classList.add('active');
+    window.scrollTo(0,0);
+    ['full_name','phone','email','category','description','incident_date','location','fuel_station'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    var pri=document.getElementById('priority');if(pri)pri.value='Medium';
+    var fl=document.getElementById('file-list');if(fl)fl.textContent='No files selected';
+    var fi=document.getElementById('attachments');if(fi)fi.value='';
+    var sb=document.getElementById('submit-btn');if(sb){sb.disabled=false;sb.innerText='Submit & Track';}
+};
+window.goHome=function(){
+    clearInterval(_chatPoll);_chatPoll=null;
+    if(_gpid){clearInterval(_gpid);_gpid=null;}
+    currentComplaintId=null; _lastMsgCount=0; _wasResolved=false; _lastReply='';
+    document.querySelectorAll('.card').forEach(function(c){c.classList.remove('active');});
+    document.getElementById('step-1').classList.add('active');
+    window.scrollTo(0,0);
+    ['full_name','phone','email','category','description','incident_date','location','fuel_station'].forEach(function(id){
+        var el=document.getElementById(id);
+        if(el)el.value='';
+    });
+    var pri=document.getElementById('priority');
+    if(pri)pri.value='Medium';
+    var fl=document.getElementById('file-list');
+    if(fl)fl.textContent='No files selected';
+    var fi=document.getElementById('attachments');
+    if(fi)fi.value='';
+};
+async function loadChat(){
+    if(!currentComplaintId)return;
+    try{
+        var r=await fetch(API_URL+'/get_chat_messages/'+currentComplaintId);
+        if(r.ok){
+            var data=await r.json();
+            var msgs=data.messages||[];
+            if(msgs.length!==_chatMsgCount){
+                _chatMsgCount=msgs.length;
+                showChatMsgs(msgs);
+                if(msgs.length>0){
+                    var last=msgs[msgs.length-1];
+                    if((last.sender||'').toLowerCase().indexOf('admin')!==-1||(last.sender||'').toLowerCase().indexOf('atlantic')!==-1){
+                        playMessageSound();
+                    }
+                }
+            }
+            document.getElementById('chat-live-dot').style.background='#28a745';
+            document.getElementById('chat-status').textContent='Live \u2022 '+msgs.length+' message(s)';
+        }
+    }catch(e){
+        document.getElementById('chat-live-dot').style.background='#dc3545';
+        document.getElementById('chat-status').textContent='Reconnecting...';
+    }
+}
+function showChatMsgs(msgs){
+    var box=document.getElementById('chat-messages');
+    if(!msgs.length){box.innerHTML='<div style="text-align:center;color:#999;padding:20px"><p>Start chatting with the admin</p></div>';return;}
+    var wasAtBottom=(box.scrollHeight-box.scrollTop-box.clientHeight)<60;
+    box.innerHTML='';
+    msgs.forEach(function(m){
+        var sender=(m.sender||'').toLowerCase();
+        var isUser=(sender==='customer'||sender==='user');
+        var isResolved=(m.type==='resolved');
+        var d=document.createElement('div');
+        if(isResolved){
+            d.style.cssText='margin:12px 0;text-align:center;';
+            var pill=document.createElement('div');
+            pill.style.cssText='display:inline-block;background:linear-gradient(135deg,#00c2a8,#28a745);color:white;padding:12px 20px;border-radius:20px;font-size:14px;font-weight:600;box-shadow:0 4px 15px rgba(0,194,168,.3);';
+            pill.textContent='✅ '+m.message;
+            d.appendChild(pill);
+        }else{
+            d.style.cssText='margin-bottom:12px;text-align:'+(isUser?'right':'left');
+            if(!isUser){
+                var label=document.createElement('div');
+                label.style.cssText='font-size:11px;color:#1c75bc;font-weight:600;margin-bottom:3px;padding-left:4px;';
+                label.textContent=m.sender||'Admin';
+                d.appendChild(label);
+            }
+            var b=document.createElement('div');
+            b.style.cssText='display:inline-block;max-width:82%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5;word-wrap:break-word;'+(isUser?'background:linear-gradient(135deg,#0b6efd,#1c75bc);color:white;border-bottom-right-radius:4px':'background:linear-gradient(180deg,#e8f4ff,#d0e8ff);color:#1a2a40;border:1px solid rgba(28,117,188,.2);border-bottom-left-radius:4px');
+            b.textContent=m.message;
+            var t=document.createElement('div');
+            t.style.cssText='font-size:11px;color:#999;margin-top:4px;text-align:'+(isUser?'right':'left');
+            t.textContent=(m.timestamp||'').slice(0,19).replace('T',' ');
+            d.appendChild(b); d.appendChild(t);
+        }
+        box.appendChild(d);
+    });
+    if(wasAtBottom)box.scrollTop=box.scrollHeight;
+}
+window.sendChatMessage=async function(){
+    var inp=document.getElementById('chat-input'),msg=inp.value.trim();
+    if(!msg){showNotification('Please type a message','Chat','⚠️');return;}
+    if(!currentComplaintId){showNotification('No active complaint','Chat','⚠️');return;}
+    var box=document.getElementById('chat-messages');
+    var d=document.createElement('div');d.style.cssText='margin-bottom:12px;text-align:right';
+    var b=document.createElement('div');b.style.cssText='display:inline-block;max-width:82%;padding:12px 16px;border-radius:18px;font-size:15px;background:linear-gradient(135deg,#0b6efd,#1c75bc);color:white;border-bottom-right-radius:4px';b.textContent=msg;
+    var t=document.createElement('div');t.style.cssText='font-size:11px;color:#999;margin-top:4px;text-align:right';t.textContent='Sending...';
+    d.appendChild(b);d.appendChild(t);box.appendChild(d);box.scrollTop=box.scrollHeight;
+    inp.value='';
+    try{
+        await fetch(API_URL+'/send_chat_message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({complaint_id:currentComplaintId,message:msg,sender:'user',pushover_user_key:getPOVKey()})});
+        t.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+        _chatMsgCount++;
+    }catch(e){showNotification('Failed to send','Error','❌');t.textContent='Failed';}
+};
+document.getElementById('chat-input').addEventListener('keypress',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();window.sendChatMessage();}});
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+})();
+</script>
+</body>
+</html>
